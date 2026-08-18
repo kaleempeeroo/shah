@@ -22,8 +22,12 @@
 	/*******************************************************/
 
 	// Fix cart dropdown from closing
+	// AJAX is refreshing the dropdown, so event handlers will fail to attach
+	// after original HTML is loaded for the .dropdown
+	// Attach handler to document instead
 
-	$('.cart-dropdown').on('click', function (e) {
+	jQuery(document).on('click','.cart-dropdown', function (e) {
+		console.log('dropdown clicked');
 		e.stopPropagation();
 		//$('.cart-dropdown').addClass('show');
 	});
@@ -189,6 +193,13 @@
 	        breakpoint: 480,
 	        settings: {
 	          slidesToShow: 1,
+	          slidesToScroll: 1,
+	        }
+	      },
+		  {
+	        breakpoint: 767,
+	        settings: {
+	          slidesToShow: 2,
 	          slidesToScroll: 1,
 	        }
 	      },
