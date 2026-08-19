@@ -1,6 +1,27 @@
 <?php
-/* Adding specs tab on Single Product page */
+/**
+ * WooCommerce Product Specs Tab
+ *
+ * Reads Custom Fields:
+ * General
+ * Processor
+ * Memory
+ * Storage
+ * Display
+ * Graphics
+ * Keyboard
+ *
+ * Expected Custom Field format:
+ *
+ * CPU Options|Intel Core 13th Generation processors
+ * Available Variants|Core i7
+ * Architecture|Hybrid multi-core design
+ */
 
+
+/**
+ * Add Specs tab to Single Product page
+ */
 add_filter( 'woocommerce_product_tabs', 'add_specs_product_tab' );
 
 function add_specs_product_tab( $tabs ) {
@@ -14,17 +35,170 @@ function add_specs_product_tab( $tabs ) {
     return $tabs;
 }
 
-/* Getting the specs attributes from product dashboard */
 
-function render_specs_tab_content() {
-    $content = get_post_meta( get_the_ID(), 'General', true ) . ' ' . get_post_meta( get_the_ID(), 'Processor', true )
-		. ' ' . get_post_meta( get_the_ID(), 'specs_ram', true );
+/**
+ * Convert a Custom Field into
+ * the required HTML specification block.
+ */
+function render_spec_section( $title, $content ) {
 
-    if ( ! $content ) {
-        echo '<p>No specifications added.</p>';
-        return;
+    if ( empty( trim( $content ) ) ) {
+        return '';
     }
-echo 'hey';
-    echo wpautop( wp_kses_post( $content ) );
+
+    $lines = preg_split(
+        '/\r\n|\r|\n/',
+        $content
+    );
+
+    $rows = '';
+
+    foreach ( $lines as $line ) {
+
+        $line = trim( $line );
+
+        if ( empty( $line ) ) {
+            continue;
+        }
+
+        /*
+         * Split at the first |
+         *
+         * Example:
+         * CPU Options|Intel Core i7
+         */
+
+        $parts = explode(
+            '|',
+            $line,
+            2
+        );
+
+        /*
+         * Ignore lines that don't
+         * contain Label|Value
+         */
+
+        if ( count( $parts ) !== 2 ) {
+            continue;
+        }
+
+        $label = trim( $parts[0] );
+        $value = trim( $parts[1] );
+
+        if (
+            empty( $label )
+            || empty( $value )
+        ) {
+            continue;
+        }
+
+        $rows .= '<dt>'
+            . esc_html( $label )
+            . '</dt>';
+
+        $rows .= '<dd>'
+            . esc_html( $value )
+            . '</dd>';
+    }
+
+    /*
+     * If there are no valid rows,
+     * don't display the section.
+     */
+
+    if ( empty( $rows ) ) {
+        return '';
+    }
+
+    return '
+        <br>
+        <ul class="tr">
+            <li class="th">
+                <b>' . esc_html( $title ) . '</b>
+            </li>
+
+            <li class="td">
+                <dl>
+                    ' . $rows . '
+                </dl>
+            </li>
+        </ul>
+    ';
+}
+
+
+/**
+ * Get Custom Fields and display
+ * Technical Specifications.
+ */
+function render_specs_tab_content() {
+
+    $product_id = get_the_ID();
+
+    /*
+     * Define the specification sections
+     * in the order they should appear.
+     */
+
+    $spec_sections = array(
+
+        'General'   => 'General',
+
+        'Processor' => 'Processor',
+
+        'Memory'    => 'Memory',
+
+        'Storage'   => 'Storage',
+
+        'Display'   => 'Display',
+
+        'Graphics'  => 'Graphics',
+
+        'Keyboard'  => 'Keyboard',
+
+    );
+
+
+    $output = '';
+
+
+    foreach (
+        $spec_sections as $field_name => $section_title
+    ) {
+
+        $content = get_post_meta(
+            $product_id,
+            $field_name,
+            true
+        );
+
+        if ( empty( $content ) ) {
+            continue;
+        }
+
+        $output .= render_spec_section(
+            $section_title,
+            $content
+        );
+
+    }
+
+
+    /*
+     * No specifications found.
+     */
+
+    if ( empty( $output ) ) {
+
+        echo '<p>No specifications added.</p>';
+
+        return;
+
+    }
+
+
+    echo $output;
+
 }
 ?>
