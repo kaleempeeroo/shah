@@ -1,4 +1,39 @@
-<?php
+/* Adding specs tab on Single Product page 
+
+add_filter( 'woocommerce_product_tabs', 'add_specs_product_tab' );
+
+function add_specs_product_tab( $tabs ) {
+
+    $tabs['specs'] = array(
+        'title'    => __( 'Specs', 'your-textdomain' ),
+        'priority' => 25,
+        'callback' => 'render_specs_tab_content'
+    );
+
+    return $tabs;
+}
+*/
+/* Getting the specs attributes from product dashboard 
+
+function render_specs_tab_content() {
+    $content = get_post_meta( get_the_ID(), 'General', true ) 
+				. ' ' . get_post_meta( get_the_ID(), 'Processor', true )
+				. ' ' . get_post_meta( get_the_ID(), 'Memory', true )
+				. ' ' . get_post_meta( get_the_ID(), 'Storage', true )
+				. ' ' . get_post_meta( get_the_ID(), 'Display', true )
+				. ' ' . get_post_meta( get_the_ID(), 'Graphics', true )
+				. ' ' . get_post_meta( get_the_ID(), 'Keyboard', true )
+
+		;
+
+    if ( ! $content ) {
+        echo '<p>No specifications added.</p>';
+        return;
+    }
+
+    echo wpautop( wp_kses_post( $content ) );
+}
+*/
 /**
  * WooCommerce Product Specs Tab
  *
@@ -143,11 +178,17 @@ function render_specs_tab_content() {
 
     $spec_sections = array(
 
+		// General 
+		
         'General'   => 'General',
+
+		'Look'      => 'Physical Characteristics',
+		
+		// Laptop
 
         'Processor' => 'Processor',
 
-        'Memory'    => 'Memory',
+        'Memory'    => 'Memory (RAM)',
 
         'Storage'   => 'Storage',
 
@@ -155,8 +196,63 @@ function render_specs_tab_content() {
 
         'Graphics'  => 'Graphics',
 
-        'Keyboard'  => 'Keyboard',
+        'Keyboard'  => 'Keyboard & Input',
 
+		'AudioVisual'=> 'Audio & Camera',
+		
+		'Connectivity'=> 'Connectivity',
+		
+		'Interface'   => 'Ports & Interfaces',
+		
+		'Battery'     => 'Battery & Power',
+		
+		'OS'          => 'Operating System',
+				
+		// Router
+		
+		'Protocols'  =>  'Layer & Protocols',
+		
+		'Performance' => 'Performance',
+		
+		'Ports'		  => 'Ports and Interfaces',
+		
+		'Software'   => 'Software and Features',
+		
+		'Antennas'   => 'Wireless and Antennas',
+		
+		'Hardware'   => 'Hardware & Form Factor',
+		
+		'Management'   => 'Management Interface',
+		
+		'Network_Interfaces'   => 'Network Interfaces',
+		
+		// Monitors
+		
+		'Advanced_Sync'   => 'Advanced Sync',
+		
+		'Backlight_Dimming'   => 'Backlight & Dimming',
+		
+		'Colour_Contrast'   => 'Colour & Contrast',
+		
+		'Audio'   => 'Integrated Audio',
+		
+		'Panel'   => 'Panel Specifications',
+		
+		'Stand'   => 'Stand Ergonomics',
+		
+		'Video'   => 'Video Interfaces',
+		
+		// Projectors
+		
+		'Keystone'   =>  'Keystone & Alignment',
+		
+		'Lamp' => 'Lamp & Lifespan',
+		
+		'Projection'  => 'Projection Performance',
+		
+		'Optical' => 'Optical Specifications',
+		
+		'Control_Interfaces' => 'Control Interfaces'
     );
 
 

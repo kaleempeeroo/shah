@@ -33,6 +33,53 @@ function open_excerpt_div () {
 
 add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_title', 5 );
 
+/**
+  Checks and displays the variation subtitle dynamically on the front end using the correct 'subtitle' key.
+  woocommerce_available_variation, 
+  PRIORITY = 10
+ */
+
+function shop_display_dynamic_variation_subtitle( $variations, $product, $variation ) {
+    
+    // Target the exact lowercase meta key uncovered by the debug output
+    $subtitle = $variation->get_meta( 'subtitle', true );
+    
+    // Fallback: If a variation subtitle cell is blank, pull the value from the parent product
+    if ( empty( $subtitle ) ) {
+        $subtitle = $product->get_meta( 'subtitle', true );
+    }
+    
+    // Format the text string cleanly for the front-end layout
+    $variations['variation_subtitle'] = ! empty( $subtitle ) ? esc_html( $subtitle ) : '';
+
+    
+    return $variations;
+}
+
+add_filter( 'woocommerce_available_variation', 'shop_display_dynamic_variation_subtitle', 10, 3 );
+
+/**
+  Single Product Page: Inject subtitle right after the title
+  woocommerce_single_product_summary, 
+  PRIORITY = 6
+ */
+
+function shop_add_single_product_subtitle() {
+    global $product;
+    
+    // Fetch your specific custom field 'product-subtitle'
+    $subtitle = get_post_meta( $product->get_id(), 'Subtitle', true );
+    
+    if ( ! empty( $subtitle ) ) {
+        echo '<div class="product-subtitle">' . esc_html( $subtitle ) . '</div>';
+    }
+	
+	echo '<div id="dynamic-target-subtitle" class="product-subtitle"></div>';
+
+}
+
+// Priority 6 positions it precisely between the Title (5) and the Price (10)
+add_action( 'woocommerce_single_product_summary', 'shop_add_single_product_subtitle', 6 );
 
 /* Rating DIV hook. 
    woocommerce_single_product_summary, 
@@ -143,6 +190,7 @@ function close_price_div() {
 		}
 		else {
 			echo '<div class="custom-stock">Out of stock</div>';
+			
 		}
     }
 	else {
@@ -167,8 +215,7 @@ add_action( 'woocommerce_single_product_summary', 'excerpt', 28 );
 function excerpt () {
 ?>
 <p>
-	Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-	Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+	See <a href="#anchor">Description</a>
 </p>
 <?php
 }
@@ -286,9 +333,60 @@ function close_excerpt_div(){
 }
 
 /* 
+   Single Product tabs anchor hook. 
+   woocommerce_after_single_product_summary, 
+   PRIORITY = 9
+   This is to scroll down to tabs when user clicks on See description from excerpt. 
+*/
+add_action( 'woocommerce_after_single_product_summary', 'anchor', 9 );
+
+function anchor() {
+	echo '<p id="anchor"></p>';
+}
+
+/* 
    Single Product tabs section hook. 
    woocommerce_after_single_product_summary, 
    PRIORITY = 10 
 */
 
 add_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
+
+/**
+ * Remove the "Description" Heading Title from the Single Product Tab Content
+ */
+add_filter( 'woocommerce_product_description_heading', '__return_null' );
+
+/*
+	Intercepting the form on Single Product page for the Add to Cart button.
+	Get the current url we are on.
+	Get the quantity if it is set in URI else default to 1.
+	Construct URL by adding product ID and quantity for WooCommerce Cart page.	
+*/
+
+add_filter( 'woocommerce_add_to_cart_form_action', 'custom_add_to_cart_form_action' );
+
+function custom_add_to_cart_form_action( $url ) {
+    // Option 1: Redirect to Checkout directly
+    //$url = "http://localhost/shah/cart";
+	global $product;
+ 	$current_url = get_permalink( $product->get_id() );
+
+    // Check if we are on a product page and have a valid product object
+    if ( is_product() && is_object( $product ) ) {
+        $product_id = $product->get_id();
+        
+        // Get the current quantity (defaults to 1 if not set)
+        $quantity = isset($_POST['quantity']) ? $_POST['quantity'] : 1;
+
+        // Construct the URL with parameters
+        $url = add_query_arg( array(
+            'add-to-cart' => $product_id,
+            'quantity'    => $quantity
+        ), $current_url );
+    }
+
+    return $url;
+    // Option 2: Redirect to a custom page URL
+    // return home_url( '/custom-thank-you/' );
+}

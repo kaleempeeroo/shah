@@ -18,11 +18,21 @@
 	$('form.variations_form').on('show_variation', function(event, variation){
         const stock_html = variation.availability_html;
         $('.custom-stock').html(stock_html); // Replace your custom container
+		
+		// Resets subtitle div for variable product
+		$('#dynamic-target-subtitle').text('');
+        
+        // If a subtitle exists for the option, print it right under the title
+        if (variation.variation_subtitle) {
+            $('#dynamic-target-subtitle').text(variation.variation_subtitle);
+        }
     });
 
 	 // When "Clear options" is clicked, empty the custom stock div
     $('form.variations_form').on('reset_data', function(){
         $('.custom-stock').html(''); // clears the content
+		// Resets subtitle div for variable product
+		$('#dynamic-target-subtitle').text('');
     });
 
 	/////////////////////////////////////////

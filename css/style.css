@@ -2242,3 +2242,70 @@ Nested classes:
     margin-top: 10px;
   }
 }
+
+/**********************************/
+/* Added in Single Product branch */
+/**********************************/
+
+@media screen and (min-width: 1200px) and (max-width: 1500px) {
+  /* Main Slick product image */
+  div.product-preview.slick-slide.slick-current.slick-active:not(.slick-center) {
+    width: 386px !important;
+  }
+  #product-main-img .slick-next {
+    right: 35px !important;
+  }
+
+
+/*
+  .woocommerce #content div.product .woocommerce-tabs, .woocommerce div.product .woocommerce-tabs, .woocommerce-page #content div.product .woocommerce-tabs, .woocommerce-page div.product .woocommerce-tabs {
+    clear: both;
+    top: -150px;
+    position: relative;
+  }
+  */
+}
+/*@media screen and (min-width: 1500px) and (max-width: 1700px) {
+  
+}*/
+@media screen and (min-width: 1500px)  {
+  /* Main Slick product image */
+  div.product-preview.slick-slide.slick-current.slick-active:not(.slick-center) {
+    width: 500px !important;
+    height: unset !important;
+    top: -60px !important;
+
+  }
+  /* Description tab image */
+  figure.wp-block-media-text__media img { 
+    object-position: unset !important;
+  }
+  /*
+  .woocommerce #content div.product .woocommerce-tabs, .woocommerce div.product .woocommerce-tabs, .woocommerce-page #content div.product .woocommerce-tabs, .woocommerce-page div.product .woocommerce-tabs {
+    clear: both;
+    top: -350px;
+    position: relative;
+  }
+    */
+  /*
+  #product-imgs {
+    top: -700px !important;
+    left: -150px !important
+  }
+    */
+  @media screen and (min-width: 1800px)  {
+   
+    .thumb {
+      flex: 0 0 13% !important;
+      top: -70px;
+    }
+
+     div.product-preview.slick-slide.slick-current.slick-active:not(.slick-center) {
+      width: 600px !important;
+      height: unset !important;
+      top: -60px !important;
+    }
+  }
+
+}
+

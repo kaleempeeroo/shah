@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 #product-price {
 	display: flex;
   gap: 100px;
@@ -75,8 +79,7 @@
 .product-details {
 	  clear: both;
     z-index: 10;
-    position: relative;
-    border: 1px solid green;
+		top:0;
     margin-left: 50px;
 }
 
@@ -215,7 +218,7 @@ font-size: 12px;
 }
 
 .woocommerce div.product div.summary {
-	margin-bottom: 5em;
+	margin-bottom: 2em !important;
 }
 
 .product-details .product-options label,.qty-label label {
@@ -265,6 +268,12 @@ span.posted_in a {
 	  width: 85%;
 }
 
+/* Details div for each related product */
+
+.product .product-body {
+	width: 100%;
+}
+
 /* single product section.
 	 removes the border.
 */
@@ -278,8 +287,9 @@ span.posted_in a {
     transition: none; 
 }
 
-/* related products hover in     single product section.
+/* related products hover in single product section.
 */
+
 
 ul.products li:hover {
   -webkit-box-shadow: 0px 0px 6px 0px #E4E7ED, 0px 0px 0px 2px #D10024;
@@ -352,7 +362,14 @@ ul.products li:hover {
 	bottom: 15px;
 }
 
-/* Single product product images */
+/* thumbnails wrapper 
+#product-imgs
+ { 
+	top: -500px;
+	left: -150px;
+}
+*/
+/* Single product product images 
 
 #product-main-img img{
 	width:500px;
@@ -387,7 +404,7 @@ ul.products li:hover {
 #product-main-img.slick-slider {
 	left:10px;
 }
-
+*/
 
 /* reviews rating and histogram wrapping div */
 
@@ -742,6 +759,9 @@ div.rjs-comment-reply {
    /* font-family: FontAwesome;*/
     color: #E4E7ED;
 	padding-right:15px; 
+	font-size: 16px;
+	text-shadow: 1px 1px skyblue;
+	line-height: 0.6;
 }
 
 
@@ -750,6 +770,7 @@ div.rjs-comment-reply {
     /*content: "\f006";*/
 	content: "\e021";
     color:#D10024;
+	text-shadow: none;
 }
 
 .woocommerce p.stars span:hover,
@@ -788,6 +809,10 @@ div.rjs-comment-reply {
 .woocommerce p.stars.selected a.active~a:hover::before {   
     color: blue;
 	 content: "\e021";	
+}
+
+.woocommerce p.stars a {
+    font-size: 16px;
 }
 
 .woocommerce #review_form #respond .form-submit input {
@@ -914,8 +939,6 @@ span#reply-title{
 
 .product .product-body .product-btns {
 		position: relative;
-    border: 1px solid;
-    background-color: yellow;
 		display:flex;
 		justify-content:center;
 		
@@ -1618,10 +1641,116 @@ span.onsale {
 	display: inline-block;
 	position: absolute;
 }
+/* not being used for specs */
+.section-paragraph {
+	float: left;
+	max-width: 500px;
+	border:1px solid;
+	vertical-align: middle;
+}
 
-/****************************************************/
-/********** Single Product specifications ***********/
-/****************************************************/
+/* not being used for specs */
+.section-image {
+	float: right;
+  max-width: 500px;
+  display: inline-block;
+	vertical-align: middle;
+}
+
+/* not being used for specs */
+.description-footer{
+	clear: both;
+}
+
+/* 
+	Checkout button DIV	
+*/
+
+.wc-block-cart__submit-container .wc-block-components-button__text {
+	
+	background-color: #D10024 !important;
+	height: 40px;
+	position: relative;
+	height: 40px;
+  line-height: 40px;
+}
+
+/* 
+	Checkout button DIV left side 	arc 	
+*/
+
+.wc-block-cart__submit-container .wc-block-components-button__text::before {
+	width: 33%;
+	height: 40px;
+	content: '';
+	border-radius: 50%;
+	background-color: #D10024;
+	position: absolute;
+	left: -20px;
+	z-index: -10;
+}
+
+
+/* 
+	Checkout button DIV right side 	arc 	
+*/
+.wc-block-cart__submit-container .wc-block-components-button__text::after {
+	width: 33%;
+	height: 40px;
+	content: '';
+	border-radius: 50%;
+	background-color: red;
+	position: absolute;
+	right: -20px;
+	z-index: -10;
+}
+
+/* 
+	Change the 'Cart totals' title 
+*/
+
+.wp-block-woocommerce-cart-order-summary-block::before {
+  content:'';
+	background-color: #D10024;
+	width: 33%;
+	height: 40px;
+	display: inline-block;
+	position: absolute;
+	z-index: -100;
+}
+
+/* 
+	Change the 'Cart totals' title 
+*/
+
+.wc-block-cart__totals-title {
+	color: #fff !important;
+	padding-left: 2px !important;	
+}
+
+
+/* Cart header */
+.wc-block-cart__submit-container .wc-block-components-button__text,
+table.wc-block-cart-items thead tr , table.wc-block-cart-items .wc-block-cart-items__header .wc-block-cart-items__header-product{
+	background-color: #D10024;
+	color: #fff;
+}
+
+/* Cart Product header */
+
+table.wc-block-cart-items thead tr span {
+	margin-left: 10px;
+}
+
+/* Cart Details header*/
+
+table.wc-block-cart-items .wc-block-cart-items__header .wc-block-cart-items__header-product{
+	visibility: visible;
+	padding-left: 10px;
+	background-color: #D10024 !important;
+}
+
+/* Single Product specifications */
 
 /* outer DIV */
 #tab-specs {
@@ -1658,4 +1787,280 @@ span.onsale {
     padding: 15px;
     border-bottom: 1px solid #d9d9d9;
     display: table-cell;
+}
+
+
+/* Header Search textbox */
+
+.header-search form .input-select {
+    margin-top: 1px;
+}
+
+
+.no-hover-allowed {
+	pointer-events: none;
+}
+
+
+.product .product-body .product-rating::before {
+	    content: "sssss";
+    color: #cfc8d8;
+    float: left;
+    top: 0;
+    left: 50%;
+	transform: translatex(-50%);
+    position: absolute;
+	font-family: Woocommerce;
+	font-size: .95em;
+	background-color:#fff;
+	z-index:1;
+	line-height:1.2em;
+	
+}
+
+li.product .star-rating {
+	line-height: 1em;
+}
+
+/* Single Product specs */
+
+/* Specs heading and description */
+#tab-specs dd, #tab-specs dt {
+    line-height: 2;
+}
+
+/* Main specs heading */
+#tab-specs .th {
+    width: 30%;
+    font-size: 20px !important;
+}
+
+button[name="update_cart"] {
+    display: none !important;
+}
+
+.cart-dropdown .cart-list {
+    max-height: 250px;
+    width: 280px;
+    overflow-y: scroll;
+    margin-bottom: 15px;
+}
+
+.cart-dropdown .cart-btns {
+	margin: 5px -17px !important;
+}
+
+/* General slide style */
+.product-widget {
+    height: unset;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .product-widget {
+        height: auto;
+        padding: 10px;
+    }
+    
+/* Make images smaller on mobile slider */
+    .product-widget img {
+        max-width: 80px;
+    }
+}
+
+/* Main Slick product image
+on zoom fills this enlarged div.
+Also enlarges main active image.
+*/
+div.product-preview.slick-slide.slick-current.slick-active:not(.slick-center) {
+	width:500px ;
+	height: 500px;
+}
+
+/* Main active slick image position */
+#product-main-img .slick-list.draggable {
+	top: 0px;
+}
+
+/* Slick arrows */
+.slick-prev, .slick-next {
+	top: 35%;
+}
+
+/* Slick Next arrow */
+.slick-next {
+	right: 20px !important;
+}
+
+/* Our custom Sale badge */
+.woocommerce span.onsale {
+	top: 0;
+	left: 0;
+}
+
+/* Hide default Woocommerce Sale badge */
+
+body :not(.slick-slide) > span.onsale {
+    display: none !important;
+ 
+}
+
+/* Product Subtitle */
+
+.product-subtitle {
+	font-size: 36px;
+	font-weight: bold;
+}
+
+p.wp-block-paragraph {
+	max-width: 800px;
+  line-height: 2;
+  margin-bottom: 40px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+div.wp-block-media-text__content {
+	display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+div.wp-block-media-text {
+	margin-top: 100px;
+}
+.wp-block-media-text__content 
+.wp-block-paragraph
+{
+	word-wrap: break-word;
+    word-break: break-word;
+    line-height: 2;
+}
+
+/* first and summary paragraphs in Description tab */
+.woocommerce-Tabs-panel--description > p:first-of-type, .woocommerce-Tabs-panel--description > p.summary {
+    display: block !important;
+    text-align: left !important;
+    background: #635c5c !important;
+    min-width: 100% !important;
+    margin: 0 auto;
+	padding: 80px 180px;
+	color: #f0f0f0;
+	line-height: 2.5;
+	font-size: 18px;
+}
+
+.woocommerce-Tabs-panel--description > p.summary {
+	margin-top: 100px;
+	margin-bottom: 100px;
+	
+}
+
+/* Explicitly isolate and left-align all paragraph text inside Media & Text blocks */
+.woocommerce-Tabs-panel--description .wp-block-media-text__content p {
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+	margin: 0 !important;
+}
+
+.woocommerce-Tabs-panel--description > p:last-of-type {
+	margin-top: 50px !important;
+	margin-bottom: 50px !important;
+}
+
+.wp-block-embed {
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+	margin-top: 100px;
+	margin-bottom: 100px;
+}
+
+/* Description tab images */
+figure.wp-block-media-text__media img {
+	max-height: 500px !important;
+  object-fit: cover;
+  width: 100%;
+  object-position: bottom;
+}
+/*
+#product-main-img .slick-track {
+	width: 520px !important;
+	border: 1px solid;
+	background: yellow;
+	left: -20px;
+	height: 300px;
+}
+
+.thumb {
+	position:absolute;
+	top: 0;
+	left:-130px;
+	background:yellow;
+}
+*/
+
+/* entire single product div wrapper */
+.woocommerce div.product {
+	  display: flex;
+    flex-flow: row wrap;
+		gap: 10px;
+		row-gap: 0;
+		justify-content: center;
+}
+
+/* custom wrapper main image and thumb */
+#custom-wrapper {
+	width: 50%;
+    left: 50px;
+    display: flex !important;
+    padding-top: 100px;
+    flex: 1;
+    flex-direction: row-reverse !important;
+	align-items: center;
+}
+
+/* main image div size and position */
+
+#product-main-img {
+	flex: 0 0 75%;
+  max-width: 75%;
+}
+
+/* thumbnails div size and position */
+
+.thumb {
+	flex: 0 0 18%;
+	top: -70px;
+
+}
+
+/* excerpt summary */
+.woocommerce-page div.product div.summary {
+	flex: 1;
+}
+
+.woocommerce-tabs.wc-tabs-wrapper {
+	margin: 0 auto;
+	margin-top: 0 !important;
+}
+
+/* 1. Unshackle structural parent boundaries so tabs expand fully */
+.woocommerce-tabs.wc-tabs-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+}
+
+/* wrapper div for policies pages */
+section#wrapper {
+	margin: 10px 120px;
+}
+
+/* shop product categories wrapper div */
+div#shop_div {
+	width: 85%;
+	margin: 0 auto;
 }

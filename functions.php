@@ -275,3 +275,32 @@ echo '<script>console.log("My script is running!");</script>';
 add_action('wp_footer', 'my_theme_handle_review_tab_scroll');
 
 }
+
+/* WooCommerce will show both choices to a customer spending over Rs 5,000. 
+To hide the flat rate and automatically show only Free Shipping when they cross Rs 5,000
+*/ 
+add_filter( 'woocommerce_package_rates', 'shah_hide_flat_rate_when_free_is_available', 100, 2 );
+function shah_hide_flat_rate_when_free_is_available( $rates, $package ) {
+    $free = array();
+    foreach ( $rates as $rate_id => $rate ) {
+        if ( 'free_shipping' === $rate->method_id ) {
+            $free[ $rate_id ] = $rate;
+            break;
+        }
+    }
+    return ! empty( $free ) ? $free : $rates;
+}
+
+
+add_action( 'woocommerce_shop_loop_header', 'opendiv', 5 );
+
+function opendiv () {
+    echo '<div id="shop_div">';
+}
+
+
+add_action( 'woocommerce_after_main_content', 'closediv', 5 );
+
+function closediv () {
+    echo '</div>';
+}
