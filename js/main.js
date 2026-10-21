@@ -127,11 +127,21 @@
 				}
 			}); // end quantity change event.
 		}
+		
+		// Resets subtitle div for variable product
+		$('#dynamic-target-subtitle').text('');
+        
+        // If a subtitle exists for the option, print it right under the title
+        if (variation.variation_subtitle) {
+            $('#dynamic-target-subtitle').text(variation.variation_subtitle);
+        }
     });
+
+	 // When "Clear options" is clicked, empty the custom stock div
+    $('form.variations_form').on('reset_data', function(){
+		// Resets subtitle div for variable product
+		$('#dynamic-target-subtitle').text('');
     
-	// When "Clear options" is clicked, empty the custom stock div
-    
-	$('form.variations_form').on('reset_data', function(){
         selectors.custom_stock_div.html(''); // clears the content
 		// Disable Add to Cart button on page load until product selection is made.
 		selectors.add_to_cart_btn.prop('disabled', true).css('opacity', '0.5');
