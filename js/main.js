@@ -17,6 +17,29 @@
 		numberInputDiv: $('.input-number')
     };
 
+	/* Closes menu on mobile if anywhere in document is clicked
+		otherwise hamburger icon needs to be clicked to close.	
+	*/
+	jQuery(document).on('click', function (event) {
+		var $nav = $('#responsive-nav');
+		
+		// Replace '.menu-toggle-btn' with the actual class or ID of your mobile menu hamburger button
+		var $toggleButton = $('.menu-toggle'); 
+
+		// Check if the menu is currently open/active
+		if ($nav.hasClass('active')) {
+		
+			// If the click was NOT on the nav, NOT inside the nav, and NOT on the toggle button
+			if (!$nav.is(event.target) && $nav.has(event.target).length === 0 && !$toggleButton.is(event.target) && $toggleButton.has(event.target).length === 0) {
+				
+				// Remove the active class to slide it away
+				$nav.removeClass('active');
+				
+				// Optional: Remove active class from the hamburger button animation if your theme uses it
+				$toggleButton.removeClass('active'); 
+			}
+		}
+	});
 	/*******************************************************/
 	/*************     Cart Section      *******************/
 	/*******************************************************/
@@ -175,7 +198,18 @@
 		
     }
 })
+/*
+var $thumbSlider = $('#product-imgs');
+var totalImages = $thumbSlider.children().length;
 
+
+// 1. Listen for the native initialization event FIRST
+$thumbSlider.on('init', function(event, slick){
+  console.log('keee', totalImages);
+        //$thumbSlider.slick('unslick');
+
+});
+*/
 	/////////////////////////////////////////
 
 	// Products Slick
@@ -190,6 +224,9 @@
 			infinite: true,
 			speed: 300,
 			dots: false,
+			pauseOnHover: false,
+  			pauseOnFocus: false,
+  			pauseOnDotsHover: false,
 			arrows: true,
 			appendArrows: $nav ? $nav : false,
 			responsive: [{
@@ -200,21 +237,42 @@
 	        }
 	      },
 	      {
-	        breakpoint: 480,
-	        settings: {
-	          slidesToShow: 1,
-	          slidesToScroll: 1,
-	        }
-	      },
-		  {
 	        breakpoint: 767,
 	        settings: {
 	          slidesToShow: 2,
 	          slidesToScroll: 1,
 	        }
 	      },
+		  {
+	        breakpoint: 480,
+	        settings: {
+	          slidesToShow: 1,
+	          slidesToScroll: 1,
+	        }
+	      },
 	    ]
 		});
+		// 3. Fallback handle for raw mobile gesture events
+		$this.on('swipe edge afterChange', function(event, slick, direction) {
+				$this.slick('slickPlay');
+		});
+
+	});
+
+	// 3. Fallback handle for raw mobile gesture events
+	/* For mobile:
+		The slider stops working after being touched.
+		This listens to touch events on document and
+		restarts slick play after a delay.
+		It is for the first 2 sliders on index page.
+	*/
+	$(document).on('touchend mouseup', '.products-slick', function() {
+		var $slider = $(this);
+		setTimeout(function() {
+			if ($slider.hasClass('slick-initialized')) {
+				$slider.slick('slickPlay');
+			}
+		}, 200);
 	});
 
 	// Products Widget Slick
@@ -232,6 +290,22 @@
 		});
 	});
 
+	/* For mobile:
+		The slider stops working after being touched.
+		This listens to touch events on document and
+		restarts slick play after a delay.
+		It is for the last 3 sliders side by side on index page.
+	*/
+	$(document).on('touchend mouseup', '.products-widget-slick', function() {
+		var $slider = $(this);
+		setTimeout(function() {
+			if ($slider.hasClass('slick-initialized')) {
+				$slider.slick('slickPlay');
+			}
+		}, 200);
+	});
+
+
 	/////////////////////////////////////////
 	// Product Main img Slick
 	$('#product-main-img').slick({
@@ -242,6 +316,9 @@
     fade: true,
     asNavFor: '#product-imgs',
   });
+
+
+
 
 	// Product imgs Slick
   $('#product-imgs').slick({
@@ -257,12 +334,29 @@
         breakpoint: 991,
         settings: {
 					vertical: false,
-					arrows: false,
+					arrows: true,
 					dots: true,
+					slidesToShow: 3,
+					infinite: true,
+					centerMode: true
+				
         }
       },
+	   {
+        breakpoint: 767, // Strict structural anchor checkpoint at 800px
+        settings: {
+          vertical: false,
+        slidesToShow: 3,
+        arrows: true,
+        infinite: true,
+        centerMode: true,
+        swipeToSlide: true, // Allows swipe gestures to roll freely bypassing standard pagination
+        touchMove: true
+          }
+	}
     ]
   });
+
 
 	// Product img zoom
 	var zoomMainProduct = document.getElementById('product-main-img');
@@ -631,5 +725,26 @@ observer.observe(document.body, { childList: true, subtree: true });
 		jQuery( document.body ).trigger( 'wc_fragment_refresh' );
 	});
 
+/*
+	jQuery(document.body).on('click touchstart', function(event) {
+    var $nav = $('#responsive-nav');
+    alert('hey'	);
+    // Replace '.menu-toggle-btn' with the actual class or ID of your mobile menu hamburger button
+    var $toggleButton = $('.menu-toggle'); 
 
+    // Check if the menu is currently open/active
+    if ($nav.hasClass('active')) {
+      
+      // If the click was NOT on the nav, NOT inside the nav, and NOT on the toggle button
+      if (!$nav.is(event.target) && $nav.has(event.target).length === 0 && !$toggleButton.is(event.target) && $toggleButton.has(event.target).length === 0) {
+        
+        // Remove the active class to slide it away
+        $nav.removeClass('active');
+        
+        // Optional: Remove active class from the hamburger button animation if your theme uses it
+        $toggleButton.removeClass('active'); 
+      }
+    }
+  });
+*/
 })(jQuery);

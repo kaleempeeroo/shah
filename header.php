@@ -13,12 +13,12 @@
 			<div id="top-header">
 				<div class="container">
 					<ul class="header-links pull-left">
-						<li><a href="#"><i class="fa fa-phone"></i> +021-95-51-84</a></li>
-						<li><a href="#"><i class="fa fa-envelope-o"></i> email@email.com</a></li>
-						<li><a href="#"><i class="fa fa-map-marker"></i> 1734 Stonecoal Road</a></li>
+						<li><a href="#"><i class="fa fa-phone"></i> +230-57352919</a></li>
+						<li><a href="#"><i class="fa fa-envelope-o"></i> shah.enterprises.ltd@email.com</a></li>
+						<li><a href="#"><i class="fa fa-map-marker"></i> 66 Abbe Laval Curepipe</a></li>
 					</ul>
 					<ul class="header-links pull-right">
-						<li><a href="#"><i class="fa fa-dollar"></i> USD</a></li>
+						<li><a href="#"> MUR</a></li>
 						<li><a href="#"><i class="fa fa-user-o"></i> My Account</a></li>
 					</ul>
 				</div>
@@ -64,7 +64,7 @@
 								<div>
 			
 
-									<a href="#">
+									<a href="http://localhost/shah/wishlist/">
 										<i class="fa fa-heart-o"></i>
 										<span>Your Wishlist</span>
 										<div class="qty"><?php 
@@ -84,10 +84,17 @@
 									<a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
 										<i class="fa fa-shopping-cart"></i>
 										<span>Your Cart</span>
-										<div class="qty"><span class="cart-count-top"><?php echo WC()->cart->get_cart_contents_count(); ?></span></div>
+										<div class="qty"><span class="cart-count-top">
+											<?php echo WC()->cart->get_cart_contents_count(); ?></span>
+										</div>
 									</a>
 									
-
+									<!-- 
+										This section gets replaced in functions.php 
+										by fragments using add to cart WC hook.
+										Fragments will automatically updates this section
+										when cart updates. 									 
+									-->
 									<div class="cart-dropdown">
 										<div class="cart-list">
 											<?php
@@ -143,7 +150,7 @@
 											<h5>SUBTOTAL: <?php echo $sub_total; ?></h5>
 										</div>
 										<div class="cart-btns">
-											<a href="#">View Cart</a>
+											<a href="/cart">View Cart</a>
 											<a href="#">Checkout  <i class="fa fa-arrow-circle-right"></i></a>
 										</div>
 									</div>
@@ -178,13 +185,15 @@
 				<div id="responsive-nav">
 					<!-- NAV -->
 					<ul class="main-nav nav navbar-nav">
-						<li class="active"><a href="http://localhost/shah">Home</a></li>
+						
+						<li class="<?php echo is_front_page() ? 'active' : ''; ?>"><a href="http://localhost/shah">Home</a></li>
 						<li><a href="#">Hot Deals</a></li>
-						<li><a href="http://localhost/shah/product-category/monitor/">Monitors</a></li>
-						<li><a href="http://localhost/shah/product-category/laptop/">Laptops</a></li>
-						<li><a href="http://localhost/shah/product-category/desktop/">Desktops</a></li>
-						<li><a href="http://localhost/shah/product-category/routersswitches/">Routers</a></li>
-						<li><a href="http://localhost/shah/product-category/processor/">Processors</a></li>
+						
+						<li class="<?php echo ( is_product() && has_term( 'monitor', 'product_cat' ) || is_product_category( 'monitor' )) ? 'active' : '';?>"><a href="http://localhost/shah/product-category/monitor/">Monitors</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'laptop', 'product_cat' ) || is_product_category( 'laptop' )) ? 'active' : '' ?>"><a href="http://localhost/shah/product-category/laptop/">Laptops</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'desktop', 'product_cat' ) || is_product_category( 'desktop' )) ? 'active' : '' ?>"><a href="http://localhost/shah/product-category/desktop/">Desktops</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'routersswitches', 'product_cat' ) || is_product_category( 'routersswitches' )) ? 'active' : '' ?>"><a href="http://localhost/shah/product-category/routersswitches/">Routers</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'processor', 'product_cat' ) || is_product_category( 'processor' )) ? 'active' : '' ?>"><a href="http://localhost/shah/product-category/processor/">Processors</a></li>
 					</ul>
 					<!-- /NAV -->
 				</div>

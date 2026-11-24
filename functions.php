@@ -276,6 +276,17 @@ add_action('wp_footer', 'my_theme_handle_review_tab_scroll');
 
 }
 
+
+
+/*
+    This shortcode uses content-product.php <template>
+    It is for index page for the sliders having only 1 column.
+    That is, the second slider only, TOP SELLING.
+    It queries DB 4 products having highest total_sales in DESC order.
+*/
+
+add_shortcode('latest_products', 'my_latest_products_shortcode');
+
 function my_latest_products_shortcode($atts) {
     $atts = shortcode_atts( array(
         'limit' => 6,
@@ -305,7 +316,15 @@ function my_latest_products_shortcode($atts) {
     return ob_get_clean();
 }
 
-add_shortcode('latest_products', 'my_latest_products_shortcode');
+
+/*
+    This shortcode uses content-product.php <template>
+    It is for index page for the sliders having only 1 column.
+    That is, the first slider only, NEW PRODUCTS.
+    It queries DB 6 products posted as latest date in DESC order.
+*/
+
+add_shortcode('top_selling_products_slider', 'custom_top_selling_products_slider_shortcode');
 
 function custom_top_selling_products_slider_shortcode($atts) {
     ob_start();
@@ -335,7 +354,18 @@ function custom_top_selling_products_slider_shortcode($atts) {
 
     return ob_get_clean();
 }
-add_shortcode('top_selling_products_slider', 'custom_top_selling_products_slider_shortcode');
+
+
+/*
+    This shortcode uses content-product-slider.php <template>
+    It is for index page for the sliders having 3 columns with 3 products each.
+    That is, the last slider only, NEW PRODUCTS.
+    It queries DB for 3 products having highest total_sales in DESC order.
+    If category if provided as an args, then add Category in query.
+
+*/
+
+add_shortcode('top_selling_category_products_slider', 'custom_top_selling_category_products_slider_shortcode');
 
 function custom_top_selling_category_products_slider_shortcode($atts) {
     ob_start();
@@ -380,7 +410,6 @@ function custom_top_selling_category_products_slider_shortcode($atts) {
     return ob_get_clean();
 }
 
-add_shortcode('top_selling_category_products_slider', 'custom_top_selling_category_products_slider_shortcode');
 
 
 /* Add a JS script in footer so that Wishlist updates automatically as products are added using AJAX 
@@ -395,6 +424,7 @@ add_shortcode('top_selling_category_products_slider', 'custom_top_selling_catego
 */
 
 add_action( 'wp_footer', 'yith_wishlist_ajax_update_script' );
+
 function yith_wishlist_ajax_update_script() {
     ?>
     <script type="text/javascript">
@@ -430,7 +460,11 @@ function refresh_cart_count_fragment( $fragments ) {
         error_log('inside count top ');   
         return $fragments;
     }
-   $unique_items = 0;
+    $unique_items = 0;
+    $cart_contents = WC()->cart->get_cart();
+    $unique_items  = count( $cart_contents );
+    $sub_total     = WC()->cart->get_cart_subtotal();
+    $cart_count    = WC()->cart->get_cart_contents_count();
    // Cart dropdown replacement HTML in header section 
    ob_start();
    ?>
@@ -442,9 +476,9 @@ function refresh_cart_count_fragment( $fragments ) {
         $product = $cart_item['data'];
         $qty = $cart_item['quantity'];
         $line_total = WC()->cart->get_product_subtotal( $product, $qty );	
-        $cart_count = WC()->cart->get_cart_contents_count();
-        $unique_items = count( WC()->cart->get_cart() );
-        $sub_total = WC()->cart->get_cart_subtotal();
+        //$cart_count = WC()->cart->get_cart_contents_count();
+        //$unique_items = count( WC()->cart->get_cart() );
+        //$sub_total = WC()->cart->get_cart_subtotal();
         $name = $product->get_name(); // Returns name including variation attributes
         $thumbnail = wp_make_link_relative(wp_get_attachment_image_url( $product->get_image_id(), 'full' )); // Get the URL		
         // creating a selector for each item in cart.
@@ -484,8 +518,8 @@ function refresh_cart_count_fragment( $fragments ) {
             <h5>SUBTOTAL: <?php echo $sub_total; ?></h5>
         </div>
         <div class="cart-btns">
-            <a href="#">View Cart</a>
-            <a href="#">Checkout  <i class="fa fa-arrow-circle-right"></i></a>
+            <a href="<?php echo esc_url( wc_get_cart_url() ); ?>">View Cart</a>
+            <a href="<?php echo esc_url( wc_get_checkout_url() ); ?>">Checkout <i class="fa fa-arrow-circle-right"></i></a>
         </div>
     </div> <!-- cart-list DIV -->
     </div> <!-- cart-dropdown DIV -->

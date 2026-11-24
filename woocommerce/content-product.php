@@ -83,12 +83,25 @@ if ( ! is_a( $product, WC_Product::class ) || ! $product->is_visible() ) {
 			$current_id = $product->get_id();
 			// get the quantity in cart for that product ID
 			$qty_in_cart = get_cart_quantity_by_id( $current_id );
+			// get stock quantity
+			$stock_qty = $product->get_stock_quantity();
+			// new cart quantity 
+			$new_qty_in_cart = $qty_in_cart + 1 ;
+			// product url. if variable product, get the product page link.
+			$current_url = get_permalink( $current_id );
 			// check if simple product and add 1 to cart.
-			if (!$product->is_type( 'variable' ) && $qty_in_cart >= 1) 
-				$current_url = wc_get_cart_url() . '?add-to-cart=' . $current_id  . '&quantity=1';
+			//if (!$product->is_type( 'variable' ) && $qty_in_cart >= 1) 
+			if (!$product->is_type( 'variable' )) {
+				// if in stock and new quantity < stock it's fine to add 1 more to cart  
+				if ( $stock_qty > 0 && $new_qty_in_cart <= $stock_qty) 
+					$current_url = wc_get_cart_url() . '?add-to-cart=' . $current_id  . '&quantity=1';
+				
+			}
 			// else if variable product, get the product page link.
-			else 
-				$current_url = get_permalink( get_the_ID() );			
+
+			//else 
+			//	$current_url = get_permalink( get_the_ID() );
+					
 		?>	
 		<!-- Add the $current_url constructed above to the form for Add to Cart button -->
 		<form class="related-products" action="<?php echo $current_url; ?>" method="post">

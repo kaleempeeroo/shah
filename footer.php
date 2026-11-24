@@ -77,6 +77,7 @@
 									<li><a href="http://localhost/shah/product-category/desktop/">Desktops</a></li>
 									<li><a href="http://localhost/shah/product-category/routersswitches/">Routers</a></li>
 									<li><a href="http://localhost/shah/product-category/processor/">Processors</a></li>
+									<li><a href="http://localhost/shah/product-category/projector/">Projectors</a></li>
 								</ul>
 							</div>
 						</div>
@@ -130,13 +131,14 @@
 								<li><a href="#"><i class="fa fa-cc-mastercard"></i></a></li>
 								<li><a href="#"><i class="fa fa-cc-discover"></i></a></li>
 								<li><a href="#"><i class="fa fa-cc-amex"></i></a></li>
-							</ul>
+							</ul>							
 							<span class="copyright">
+								<br>Transactions are processed in MUR.<br> Domiciled in Mauritius.<br><br>
 								<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 								Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-								Transactions are processed in MUR. Domiciled in Mauritius.
 							<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 							</span>
+							
 						</div>
 					</div>
 						<!-- /row -->
