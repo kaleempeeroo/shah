@@ -13,12 +13,12 @@
 			<div id="top-header">
 				<div class="container">
 					<ul class="header-links pull-left">
-						<li><a href="#"><i class="fa fa-phone"></i> +021-95-51-84</a></li>
-						<li><a href="#"><i class="fa fa-envelope-o"></i> email@email.com</a></li>
-						<li><a href="#"><i class="fa fa-map-marker"></i> 1734 Stonecoal Road</a></li>
+						<li><a href="#"><i class="fa fa-phone"></i> +230-57352919</a></li>
+						<li><a href="#"><i class="fa fa-envelope-o"></i> info@shah-informatics.com</a></li>
+						<li><a href="#">🚚 Island-Wide Delivery (24–48h)</a></li>
 					</ul>
 					<ul class="header-links pull-right">
-						<li><a href="#"><i class="fa fa-dollar"></i> USD</a></li>
+						<li><a href="#"> MUR</a></li>
 						<li><a href="#"><i class="fa fa-user-o"></i> My Account</a></li>
 					</ul>
 				</div>
@@ -47,10 +47,9 @@
 								<form>
 									<select class="input-select">
 										<option value="0">All Categories</option>
-										<option value="1">Category 01</option>
-										<option value="1">Category 02</option>
+									
 									</select>
-									<input class="input" placeholder="Search here">
+									<input class="input" placeholder="Search here coming soon ...">
 									<button class="search-btn">Search</button>
 								</form>
 							</div>
@@ -62,10 +61,19 @@
 							<div class="header-ctn">
 								<!-- Wishlist -->
 								<div>
-									<a href="#">
+			
+
+									<a href="https://shah-informatics.com/wishlist/">
 										<i class="fa fa-heart-o"></i>
 										<span>Your Wishlist</span>
-										<div class="qty">2</div>
+										<div class="qty"><?php 
+											// counts number of products in wishlist 
+											if ( function_exists( 'YITH_WCWL' ) ) {
+												$wishlist_count = YITH_WCWL()->count_products();
+												echo '<span class="wishlist-count-top">' . esc_html( $wishlist_count ) . '</span>';
+											}
+										?>
+										</div>
 									</a>
 								</div>
 								<!-- /Wishlist -->
@@ -75,38 +83,73 @@
 									<a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
 										<i class="fa fa-shopping-cart"></i>
 										<span>Your Cart</span>
-										<div class="qty">3</div>
+										<div class="qty"><span class="cart-count-top">
+											<?php echo WC()->cart->get_cart_contents_count(); ?></span>
+										</div>
 									</a>
+									
+									<!-- 
+										This section gets replaced in functions.php 
+										by fragments using add to cart WC hook.
+										Fragments will automatically updates this section
+										when cart updates. 									 
+									-->
 									<div class="cart-dropdown">
 										<div class="cart-list">
-											<div class="product-widget">
-												<div class="product-img">
-													<img src="./img/product01.png" alt="">
-												</div>
-												<div class="product-body">
-													<h3 class="product-name"><a href="#">product name goes here</a></h3>
-													<h4 class="product-price"><span class="qty">1x</span>$980.00</h4>
-												</div>
-												<button class="delete"><i class="fa fa-close"></i></button>
-											</div>
+											<?php
+												if ( ! WC()->cart ) return 0;
+												$unique_items = 0;
+												$sub_total = 0;
 
-											<div class="product-widget">
-												<div class="product-img">
-													<img src="./img/product02.png" alt="">
-												</div>
-												<div class="product-body">
-													<h3 class="product-name"><a href="#">product name goes here</a></h3>
-													<h4 class="product-price"><span class="qty">3x</span>$980.00</h4>
-												</div>
-												<button class="delete"><i class="fa fa-close"></i></button>
-											</div>
+												// start the loop over the cart items
+												foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) {
+
+													// Check for Simple Product ID or Variation ID
+													$qty = $cart_item['quantity'];
+													$product = $cart_item['data'];
+													
+													// 2. Get Name
+													$name = $product->get_name(); // Returns name including variation attributes
+
+													// 3. Get Quantity
+													$quantity = $cart_item['quantity']; // Direct access from cart item array
+													$line_total = WC()->cart->get_product_subtotal( $product, $cart_item['quantity'] );	
+													$thumbnail = wp_make_link_relative(wp_get_attachment_image_url( $product->get_image_id(), 'full' )); // Get the URL								
+													$unique_items = count( WC()->cart->get_cart() );
+													?>
+
+													<!-- Displaying each cart item in cart DIV -->
+
+													<div class="product-widget product-widget-id-<?php echo $cart_item_key; ?>" >
+
+														<div class="product-img">
+															<img src="<?php echo $thumbnail; ?>" alt="">
+														</div>
+
+														<div class="product-body">
+															<h3 class="product-name"><a href="#"><?php echo $name; ?></a></h3>
+															<h4 class="product-price price-block-<?php echo $cart_item_key; ?>">
+																<span class="qty">
+																	<?php echo $cart_item['quantity']; ?>x
+																</span> 
+																<?php echo WC()->cart->get_product_subtotal( $product, $quantity ); ?>
+															</h4>
+														</div>
+														<!-- close button (x) will send remove request to cart -->
+														<a href="<?php echo wc_get_cart_remove_url($cart_item_key); ?>" class="delete">
+															<i class="fa fa-close"></i>
+														</a>
+													</div>
+													<?php
+												}
+											?>									
 										</div>
 										<div class="cart-summary">
-											<small>3 Item(s) selected</small>
-											<h5>SUBTOTAL: $2940.00</h5>
+											<small><?php echo ($unique_items) ? $unique_items : 'No '; ?>Item(s) selected</small>
+											<h5>SUBTOTAL: <?php echo $sub_total; ?></h5>
 										</div>
 										<div class="cart-btns">
-											<a href="#">View Cart</a>
+											<a href="/cart">View Cart</a>
 											<a href="#">Checkout  <i class="fa fa-arrow-circle-right"></i></a>
 										</div>
 									</div>
@@ -141,13 +184,15 @@
 				<div id="responsive-nav">
 					<!-- NAV -->
 					<ul class="main-nav nav navbar-nav">
-						<li class="active"><a href="#">Home</a></li>
+						
+						<li class="<?php echo is_front_page() ? 'active' : ''; ?>"><a href="https://shah-informatics.com">Home</a></li>
 						<li><a href="#">Hot Deals</a></li>
-						<li><a href="#">Categories</a></li>
-						<li><a href="#">Laptops</a></li>
-						<li><a href="#">Smartphones</a></li>
-						<li><a href="#">Cameras</a></li>
-						<li><a href="#">Accessories</a></li>
+						
+						<li class="<?php echo ( is_product() && has_term( 'monitor', 'product_cat' ) || is_product_category( 'monitor' )) ? 'active' : '';?>"><a href="https://shah-informatics.com/product-category/monitor/">Monitors</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'laptop', 'product_cat' ) || is_product_category( 'laptop' )) ? 'active' : '' ?>"><a href="https://shah-informatics.com/product-category/laptop/">Laptops</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'desktop', 'product_cat' ) || is_product_category( 'desktop' )) ? 'active' : '' ?>"><a href="https://shah-informatics.com/product-category/desktop/">Desktops</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'routersswitches', 'product_cat' ) || is_product_category( 'routersswitches' )) ? 'active' : '' ?>"><a href="https://shah-informatics.com/product-category/routersswitches/">Routers</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'processor', 'product_cat' ) || is_product_category( 'processor' )) ? 'active' : '' ?>"><a href="https://shah-informatics.com/product-category/processor/">Processors</a></li>
 					</ul>
 					<!-- /NAV -->
 				</div>
@@ -156,3 +201,40 @@
 			<!-- /container -->
 		</nav>
 		<!-- /NAVIGATION -->
+	
+	<!-- BREADCRUMB -->
+	<?php
+	
+	remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20, 0 );
+
+	add_action( 'woocommerce_before_main_content', 'open_breadcrumbs_div', 15, 0 );
+	
+	function open_breadcrumbs_div() {
+	?>
+	<div id="breadcrumb" class="section">
+		<!-- container -->
+		<div class="container">
+			<!-- row -->
+			<div class="row">
+				<div class="col-md-12">
+						
+	<?php
+	}
+
+	add_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20, 0 );
+
+	add_action( 'woocommerce_before_main_content', 'close_breadcrumbs_div', 25, 0 );
+	
+	function close_breadcrumbs_div() {
+	?>
+				</div>
+			</div>
+			<!-- /row -->
+		</div>
+		<!-- /container -->
+	</div>
+	<!-- /breadcrumbs -->		
+	<?php
+	}
+	?>
+	<!-- /BREADCRUMB -->

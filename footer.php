@@ -1,4 +1,4 @@
-<?php get_sidebar(); ?>
+<?php //get_sidebar(); ?>
 </div>
 <!--
 <footer id="footer" role="contentinfo">
@@ -7,8 +7,7 @@
 </div>
 </footer>
 </div>
--->
-	
+-->	
 		<!-- NEWSLETTER -->
 		<div id="newsletter" class="section">
 			<!-- container -->
@@ -52,15 +51,17 @@
 				<!-- container -->
 				<div class="container">
 					<!-- row -->
-					<div class="row">
+					<div class="row footer-grid">
 						<div class="col-md-3 col-xs-6">
 							<div class="footer">
 								<h3 class="footer-title">About Us</h3>
-								<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.</p>
+								<p>Customer Service Support: </p>
 								<ul class="footer-links">
-									<li><a href="#"><i class="fa fa-map-marker"></i>1734 Stonecoal Road</a></li>
-									<li><a href="#"><i class="fa fa-phone"></i>+021-95-51-84</a></li>
-									<li><a href="#"><i class="fa fa-envelope-o"></i>email@email.com</a></li>
+									<li><a href="#"><i class="fa fa-map-marker"></i>66, Abbe Laval St, Curepipe</a></li>
+									<li><a href="#"><i class="fa fa-phone"></i>+230 5735-2919</a></li>
+									<li><a href="#"><i class="fa fa-envelope-o"></i>info@shah-informatics.com</a></li>
+									<li>🕒 Business Hours: <br>Monday to Friday: 09:00 – 17:00 <br> Saturday: 09:00 – 13:00 
+									<br>(Closed Sundays & Public Holidays)</li>
 								</ul>
 							</div>
 						</div>
@@ -69,11 +70,14 @@
 							<div class="footer">
 								<h3 class="footer-title">Categories</h3>
 								<ul class="footer-links">
-									<li><a href="#">Hot deals</a></li>
-									<li><a href="#">Laptops</a></li>
-									<li><a href="#">Smartphones</a></li>
-									<li><a href="#">Cameras</a></li>
-									<li><a href="#">Accessories</a></li>
+									<li><a href="https://shah-informatics.com">Home</a></li>
+									<li><a href="#">Hot Deals</a></li>
+									<li><a href="https://shah-informatics.com/product-category/monitor/">Monitors</a></li>
+									<li><a href="https://shah-informatics.com/product-category/laptop/">Laptops</a></li>
+									<li><a href="https://shah-informatics.com/product-category/desktop/">Desktops</a></li>
+									<li><a href="https://shah-informatics.com/product-category/routersswitches/">Routers</a></li>
+									<li><a href="https://shah-informatics.com/product-category/processor/">Processors</a></li>
+									<li><a href="https://shah-informatics.com/product-category/projector/">Projectors</a></li>
 								</ul>
 							</div>
 						</div>
@@ -84,11 +88,13 @@
 							<div class="footer">
 								<h3 class="footer-title">Information</h3>
 								<ul class="footer-links">
-									<li><a href="#">About Us</a></li>
-									<li><a href="#">Contact Us</a></li>
-									<li><a href="#">Privacy Policy</a></li>
-									<li><a href="#">Orders and Returns</a></li>
-									<li><a href="#">Terms & Conditions</a></li>
+									<li><a href="https://shah-informatics.com/about-us">About Us</a></li>
+									<li><a href="https://shah-informatics.com/contact-us">Contact Us</a></li>
+									<li><a href="https://shah-informatics.com/refund_returns">Orders and Returns</a></li>
+									<li><a href="https://shah-informatics.com/terms-conditions">Terms & Conditions</a></li>
+									<li><a href="https://shah-informatics.com/delivery">Delivery Policy</a></li>
+									<li><a href="https://shah-informatics.com/refund_returns">Refund & Returns Policy</a></li>
+									<li><a href="https://shah-informatics.com/consumer-data-privacy-policy">Consumer Data Privacy Policy</a></li>
 								</ul>
 							</div>
 						</div>
@@ -125,12 +131,14 @@
 								<li><a href="#"><i class="fa fa-cc-mastercard"></i></a></li>
 								<li><a href="#"><i class="fa fa-cc-discover"></i></a></li>
 								<li><a href="#"><i class="fa fa-cc-amex"></i></a></li>
-							</ul>
+							</ul>							
 							<span class="copyright">
+								<br>Transactions are processed in MUR.<br> Domiciled in Mauritius.<br><br>
 								<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 								Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
 							<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 							</span>
+							
 						</div>
 					</div>
 						<!-- /row -->
