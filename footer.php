@@ -70,14 +70,14 @@
 							<div class="footer">
 								<h3 class="footer-title">Categories</h3>
 								<ul class="footer-links">
-									<li><a href="https://shah-informatics.com">Home</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
 									<li><a href="#">Hot Deals</a></li>
-									<li><a href="https://shah-informatics.com/product-category/monitor/">Monitors</a></li>
-									<li><a href="https://shah-informatics.com/product-category/laptop/">Laptops</a></li>
-									<li><a href="https://shah-informatics.com/product-category/desktop/">Desktops</a></li>
-									<li><a href="https://shah-informatics.com/product-category/routersswitches/">Routers</a></li>
-									<li><a href="https://shah-informatics.com/product-category/processor/">Processors</a></li>
-									<li><a href="https://shah-informatics.com/product-category/projector/">Projectors</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/monitor/' ) ); ?>">Monitors</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/laptop/' ) ); ?>">Laptops</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/desktop/' ) ); ?>">Desktops</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/routersswitches/' ) ); ?>">Routers</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/processor/' ) ); ?>">Processors</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/projector/' ) ); ?>">Projectors</a></li>
 								</ul>
 							</div>
 						</div>
@@ -88,13 +88,13 @@
 							<div class="footer">
 								<h3 class="footer-title">Information</h3>
 								<ul class="footer-links">
-									<li><a href="https://shah-informatics.com/about-us">About Us</a></li>
-									<li><a href="https://shah-informatics.com/contact-us">Contact Us</a></li>
-									<li><a href="https://shah-informatics.com/refund_returns">Orders and Returns</a></li>
-									<li><a href="https://shah-informatics.com/terms-conditions">Terms & Conditions</a></li>
-									<li><a href="https://shah-informatics.com/delivery">Delivery Policy</a></li>
-									<li><a href="https://shah-informatics.com/refund_returns">Refund & Returns Policy</a></li>
-									<li><a href="https://shah-informatics.com/consumer-data-privacy-policy">Consumer Data Privacy Policy</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Contact Us</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/refund_returns/' ) ); ?>">Orders and Returns</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>">Terms & Conditions</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/delivery/' ) ); ?>">Delivery Policy</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/refund_returns/' ) ); ?>">Refund & Returns Policy</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/consumer-data-privacy-policy/' ) ); ?>">Consumer Data Privacy Policy</a></li>
 								</ul>
 							</div>
 						</div>

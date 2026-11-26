@@ -117,6 +117,31 @@ html {
 	position:absolute;
 }
 
+/* third slider old price on index page */
+
+.product-old-price
+{
+	position: relative;
+	text-decoration: none;
+}
+
+/* third slider old price Rs spacing with amount on index page */
+
+del .woocommerce-Price-currencySymbol {
+	padding-right:5px;
+}
+
+/* third slider old price strikethrough on index page */
+
+del.product-old-price::before
+{
+	content:'';
+	width:100%;
+	border-top: 1px solid #8D99AE;
+	position: absolute;
+	top: 50%;
+}
+
 ins {
 	text-decoration: none;
 }
@@ -1231,16 +1256,16 @@ table.wishlist_table tr th.product-name {
 /* Compare Add to Cart cart button icon */
 .wishlist_table .product-add-to-cart a.product_type_simple::before {
 	
-	 font-family: 'Font Awesome 5 Free';
+	  font-family: 'Font Awesome 5 Free';
     font-weight: 900;
     content: "\f07a"; /* Unicode for the shopping cart icon */
     
     /* Position the icon off-screen to start */
-    position: absolute;
-	  top: 11px;
-    left: 30px; /* Adjust based on icon size and padding */
+    position: relative;
+	  top: 0;  
+    left: -20px; /* Adjust based on icon size and padding */
     opacity: 0;
-	font: normal normal normal 14px/1 FontAwesome;
+	  font: normal normal normal 14px/1 FontAwesome;
 }
 
 .wishlist_table .product-add-to-cart a.product_type_simple:hover::before{
@@ -2038,7 +2063,7 @@ figure.wp-block-media-text__media img {
 #custom-wrapper {
 	width: 50%;
     left: 50px;
-    display: flex !important;
+    display: flex;
     padding-top: 100px;
     flex: 1;
     flex-direction: row-reverse !important;
@@ -2087,3 +2112,58 @@ div#shop_div {
 	width: 85%;
 	margin: 0 auto;
 }
+
+/* Home page 3rd slider CATEGORY */
+a.product-category-url {
+	color: #8D99AE;
+}
+
+/* Home page 3rd slider CATEGORY hover */
+a.product-category-url:hover, a.product-category-url:focus {
+    color: rgb(209, 0, 36);
+    text-decoration: none;
+    outline: none;
+}
+
+/* woocommerce compare products floating bar */
+.image-wrap {
+	width: 80px;
+}
+
+/* woocommerce compare products floating bar image*/
+#yith-woocompare-preview-bar .compare-list .image-wrap img {
+	height:80px;
+}
+
+
+/* woocommerce compare products floating bar View Comparison button */
+
+#yith-woocompare-preview-bar.shown footer a {
+ background-color: #111111 !important;
+    color: #ffffff !important;
+    padding: 10px 22px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none !important;
+    transition: all 0.25s ease;
+    display: inline-block;
+    text-decoration: none !important;
+}
+
+/* woocommerce compare products floating bar View Comparison button 
+ Hover state */
+
+#yith-woocompare-preview-bar.shown footer a:hover {
+    background-color: #e63946 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+
+.woocommerce table.shop_table_responsive tr td::before, .woocommerce-page table.shop_table_responsive tr td::before {
+	margin-right: 10px;
+}
+
