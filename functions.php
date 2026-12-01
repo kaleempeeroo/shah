@@ -656,3 +656,52 @@ function shah_remove_woocommerce_sidebar() {
     }
 }
 add_action( 'wp', 'shah_remove_woocommerce_sidebar' );
+
+/**
+ * Sync Appearance -> Customize -> Additional CSS with css/additional-css.css
+ */
+function shah_sync_customizer_css_to_file( $post_id, $post, $update ) {
+    if ( 'custom_css' !== $post->post_type || wp_is_post_revision( $post_id ) ) {
+        return;
+    }
+
+    // Only sync CSS belonging to the active theme
+    if ( get_stylesheet() !== $post->post_name ) {
+        return;
+    }
+
+    $css_file = get_stylesheet_directory() . '/css/additional-css.css';
+    file_put_contents( $css_file, $post->post_content );
+}
+add_action( 'save_post', 'shah_sync_customizer_css_to_file', 10, 3 );
+
+/**
+ * Load css/additional-css.css on the frontend and override database Customizer CSS
+ */
+function shah_load_synced_additional_css() {
+    $css_file = get_stylesheet_directory() . '/css/additional-css.css';
+    if ( file_exists( $css_file ) ) {
+        wp_enqueue_style(
+            'shah-synced-additional-css',
+            get_stylesheet_directory_uri() . '/css/additional-css.css',
+            array(),
+            filemtime( $css_file )
+        );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'shah_load_synced_additional_css', 999 );
+
+// 1. Prevent duplicate inline <style> output on the live frontend
+add_filter( 'wp_get_custom_css', function( $css ) {
+    if ( ! is_customize_preview() && ! is_admin() ) {
+        return '';
+    }
+    $css_file = get_stylesheet_directory() . '/css/additional-css.css';
+    return file_exists( $css_file ) ? file_get_contents( $css_file ) : $css;
+} );
+
+// 2. Populate the Appearance -> Customize -> Additional CSS editor box from css/additional-css.css
+add_filter( 'customize_value_custom_css', function( $value ) {
+    $css_file = get_stylesheet_directory() . '/css/additional-css.css';
+    return file_exists( $css_file ) ? file_get_contents( $css_file ) : $value;
+} );

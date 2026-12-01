@@ -2167,3 +2167,16 @@ a.product-category-url:hover, a.product-category-url:focus {
 	margin-right: 10px;
 }
 
+/* Add spacing above the WooCommerce WhatsApp button */
+
+.ctc_chat.ctc_woo_place {
+    margin-top: 10px !important;
+	margin-bottom: 10px !important;
+	display: block !important;
+}
+
+/* SKU and Category Single Product Meta */
+
+.product_meta {
+  margin-top: 20px;
+}
