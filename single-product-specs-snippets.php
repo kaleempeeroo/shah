@@ -181,7 +181,7 @@ function render_specs_tab_content() {
 		// General 
 		
         'General'   => 'General',
-
+		
 		'Look'      => 'Physical Characteristics',
 		
 		// Laptop
@@ -197,7 +197,7 @@ function render_specs_tab_content() {
         'Graphics'  => 'Graphics',
 
         'Keyboard'  => 'Keyboard & Input',
-
+		
 		'AudioVisual'=> 'Audio & Camera',
 		
 		'Connectivity'=> 'Connectivity',
@@ -252,7 +252,31 @@ function render_specs_tab_content() {
 		
 		'Optical' => 'Optical Specifications',
 		
-		'Control_Interfaces' => 'Control Interfaces'
+		'Control_Interfaces' => 'Control Interfaces',
+		
+		// Printers
+		
+		'Print Specifications' => 'Print Specifications',
+		
+		'Scan Specifications' => 'Scan Specifications',
+		
+		'Copy & Fax Specifications' => 'Copy & Fax Specifications',
+		
+		'Paper Handling' => 'Paper Handling',
+		
+		'Processor & Memory' => 'Processor & Memory',
+		
+		'Control Panel & Security' => 'Control Panel & Security',
+		
+		'Connectivity & Interfaces' => 'Connectivity & Interfaces',
+		
+		'Toner Consumables' => 'Toner Consumables',
+		
+		'Dimensions & Environment' => 'Dimensions & Environment'
+		
+
+		
+		
     );
 
 
@@ -297,4 +321,3 @@ function render_specs_tab_content() {
     echo $output;
 
 }
-?>

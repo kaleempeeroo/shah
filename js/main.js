@@ -725,6 +725,30 @@ observer.observe(document.body, { childList: true, subtree: true });
 		jQuery( document.body ).trigger( 'wc_fragment_refresh' );
 	});
 
+	/* Moves to description tab  */
+
+	jQuery(document).ready(function($) {
+		$('.open-description-tab').on('click', function(e) {
+			e.preventDefault();
+
+			// Standard WooCommerce Description tab link selector
+			var $descTab = $('#tab-title-description a, a[href="#tab-description"]').first();
+
+			if ($descTab.length) {
+			$descTab.trigger('click'); // Switches the active tab to Description
+
+			$('html, body').animate({
+				scrollTop: $descTab.offset().top - 100 // Adjust 100px offset if you have a sticky header
+			}, 500);
+			}
+		});
+	});
+
+
+
+
+
+
 /*
 	jQuery(document.body).on('click touchstart', function(event) {
     var $nav = $('#responsive-nav');

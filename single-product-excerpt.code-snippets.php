@@ -179,7 +179,7 @@ add_action( 'woocommerce_single_product_summary', function() {
 
 add_action( 'woocommerce_single_product_summary', 'close_price_div', 13 );
 
-function close_price_div() {	
+function close_price_div() {
 	global $product;
 	// if simple product 
 	if ( !$product->is_type('variable') ) {
@@ -215,9 +215,9 @@ add_action( 'woocommerce_single_product_summary', 'excerpt', 28 );
 function excerpt () {
 ?>
 <p>
-	See <a href="#anchor">Description</a>
+	<a href="#tab-title-description" class="open-description-tab">See Description</a>
 </p>
-<?php
+<?php 
 }
 
 // Do any actions needed before form
@@ -236,9 +236,9 @@ function woocommerce_before_variable_add_to_cart() {
 ?>
 	<!-- opening product options DIV -->
 	<div class="product-options">			
-<?php
+<?php 
 }
-	
+
 /* 
    Single Product Add to Cart for variable product section hook.
    Seems to work with simple product as well.   
@@ -260,7 +260,7 @@ add_action( 'woocommerce_variable_add_to_cart', 'woocommerce_variable_add_to_car
 add_action( 'woocommerce_before_quantity_input_field', 'before_quantity_input_field', 10 );
 
 function before_quantity_input_field() {
-	?>
+?>
 	<!-- Quantity label DIV -->
 	<div class="qty-label" style="border=1px solid yellow;">
 		<table id="input-number">
@@ -272,7 +272,7 @@ function before_quantity_input_field() {
 						<input type="number" value=1>
 						<span class="qty-up">+</span>
 						<span class="qty-down">-</span>
-								</div>
+					</div>
 				</td>
 				<td style="padding-left:25px;">								 
 					<button class="add-to-cart-btn">
@@ -281,7 +281,7 @@ function before_quantity_input_field() {
 				 </td>
 				</tr>
 			</table>
-							</div>
+	</div>
 	<!-- Quantity label DIV close -->
 <?php
 }
@@ -314,7 +314,7 @@ do_action( 'woocommerce_after_add_to_cart_form' );
 
 add_action( 'woocommerce_single_product_summary', 'close_excerpt_div', 45 );
 
-function close_excerpt_div(){
+function close_excerpt_div(){	
 	// social buttons
 	echo do_shortcode('[insertrankyasharebuttonshortcode]');
 
@@ -337,12 +337,13 @@ function close_excerpt_div(){
    woocommerce_after_single_product_summary, 
    PRIORITY = 9
    This is to scroll down to tabs when user clicks on See description from excerpt. 
-*/
+
 add_action( 'woocommerce_after_single_product_summary', 'anchor', 9 );
 
 function anchor() {
 	echo '<p id="anchor"></p>';
 }
+*/
 
 /* 
    Single Product tabs section hook. 
@@ -368,7 +369,7 @@ add_filter( 'woocommerce_add_to_cart_form_action', 'custom_add_to_cart_form_acti
 
 function custom_add_to_cart_form_action( $url ) {
     // Option 1: Redirect to Checkout directly
-    //$url = "https://shah-informatics.com/cart";
+    //$url = "http://localhost/shah/cart";
 	global $product;
  	$current_url = get_permalink( $product->get_id() );
 

@@ -188,11 +188,24 @@
 						<li class="<?php echo is_front_page() ? 'active' : ''; ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
 						<li><a href="#">Hot Deals</a></li>
 						
-						<li class="<?php echo ( is_product() && has_term( 'monitor', 'product_cat' ) || is_product_category( 'monitor' )) ? 'active' : '';?>"><a href="<?php echo esc_url( home_url( '/product-category/monitor/' ) ); ?>">Monitors</a></li>
-						<li class="<?php echo ( is_product() && has_term( 'laptop', 'product_cat' ) || is_product_category( 'laptop' )) ? 'active' : '' ?>"><a href="<?php echo esc_url( home_url( '/product-category/laptop/' ) ); ?>">Laptops</a></li>
-						<li class="<?php echo ( is_product() && has_term( 'desktop', 'product_cat' ) || is_product_category( 'desktop' )) ? 'active' : '' ?>"><a href="<?php echo esc_url( home_url( '/product-category/desktop/' ) ); ?>">Desktops</a></li>
-						<li class="<?php echo ( is_product() && has_term( 'routersswitches', 'product_cat' ) || is_product_category( 'routersswitches' )) ? 'active' : '' ?>"><a href="<?php echo esc_url( home_url( '/product-category/routersswitches/' ) ); ?>">Routers</a></li>
-						<li class="<?php echo ( is_product() && has_term( 'processor', 'product_cat' ) || is_product_category( 'processor' )) ? 'active' : '' ?>"><a href="<?php echo esc_url( home_url( '/product-category/processor/' ) ); ?>">Processors</a></li>
+						<li class="<?php echo ( is_product() && has_term( 'monitor', 'product_cat' ) || is_product_category( 'monitor' )) ? 'active' : '';?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/monitor/' ) ); ?>">Monitors</a>
+						</li>
+						<li class="<?php echo ( is_product() && has_term( 'laptop', 'product_cat' ) || is_product_category( 'laptop' )) ? 'active' : '' ?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/laptop/' ) ); ?>">Laptops</a>
+						</li>
+						<li class="<?php echo ( is_product() && has_term( 'desktop', 'product_cat' ) || is_product_category( 'desktop' )) ? 'active' : '' ?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/desktop/' ) ); ?>">Desktops</a>
+						</li>
+						<li class="<?php echo ( is_product() && has_term( 'routersswitches', 'product_cat' ) || is_product_category( 'routersswitches' )) ? 'active' : '' ?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/routersswitches/' ) ); ?>">Routers</a>
+						</li>
+						<li class="<?php echo ( is_product() && has_term( 'processor', 'product_cat' ) || is_product_category( 'processor' )) ? 'active' : '' ?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/processor/' ) ); ?>">Processors</a>
+						</li>
+						<li class="<?php echo ( is_product() && has_term( 'printers', 'product_cat' ) || is_product_category( 'printers' )) ? 'active' : '' ?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/printers/' ) ); ?>">Printers</a>
+						</li>
 					</ul>
 					<!-- /NAV -->
 				</div>

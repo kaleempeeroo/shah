@@ -146,9 +146,18 @@ ins {
 	text-decoration: none;
 }
 
+/* Span wrap old/new price. */
+
+span.woocs_price_code {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	
+}
+
 /* Single product excerpt price */
 #product-price ins {
-	order: 1;
+	order: 0;
 	text-decoration: none;
 }
 
@@ -161,7 +170,7 @@ ins {
 	font-size: 70%;
   font-weight: 500;
   color: #424a57;
-	order: 2;
+	order: 1;
 }
 
 .product-details 
@@ -259,10 +268,11 @@ font-size: 12px;
 span.posted_in {
 	text-transform: uppercase;
 	font-size: 12px;
+	margin-left: 5px;
 }
 
 span.posted_in a {
-	margin-left:10px;
+	margin-left: 0;
 }
 
 .social-share-div a.buttonlink {
@@ -2026,11 +2036,19 @@ div.wp-block-media-text {
 	margin-bottom: 100px;
 }
 
-/* Description tab images */
+/* Description tab for media/text block */
+
+.wp-block-media-text__media {
+	background: white;
+}
+
+/* Description tab images for media/text block */
+
 figure.wp-block-media-text__media img {
-	max-height: 500px !important;
-  object-fit: cover;
+	max-height: 700px !important;
+  object-fit: contain;
   width: 100%;
+	height: auto;
   object-position: bottom;
 }
 /*
@@ -2180,3 +2198,4 @@ a.product-category-url:hover, a.product-category-url:focus {
 .product_meta {
   margin-top: 20px;
 }
+
