@@ -143,7 +143,6 @@
 			/******************************* maxStock undefined as well error. ****************************** */
 		
 			selectors.numberInput.on('change', function() {
-				alert('hey');
 				if (parseInt(selectors.numberInput.val()) > maxStock) {
 					alert("Only " + maxStock + " units available!");
 					selectors.numberInput.val(maxStock); // Reset to max available
@@ -156,6 +155,7 @@
         
         // If a subtitle exists for the option, print it right under the title
         if (variation.variation_subtitle) {
+			
             $('#dynamic-target-subtitle').text(variation.variation_subtitle);
         }
     });

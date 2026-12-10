@@ -42,11 +42,10 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_t
 function shop_display_dynamic_variation_subtitle( $variations, $product, $variation ) {
     
     // Target the exact lowercase meta key uncovered by the debug output
-    $subtitle = $variation->get_meta( 'subtitle', true );
-    
+    $subtitle = $variation->get_meta( 'Subtitle', true );
     // Fallback: If a variation subtitle cell is blank, pull the value from the parent product
     if ( empty( $subtitle ) ) {
-        $subtitle = $product->get_meta( 'subtitle', true );
+        $subtitle = $product->get_meta( 'Subtitle', true );
     }
     
     // Format the text string cleanly for the front-end layout
@@ -344,7 +343,6 @@ function anchor() {
 	echo '<p id="anchor"></p>';
 }
 */
-
 /* 
    Single Product tabs section hook. 
    woocommerce_after_single_product_summary, 
@@ -391,3 +389,12 @@ function custom_add_to_cart_form_action( $url ) {
     // Option 2: Redirect to a custom page URL
     // return home_url( '/custom-thank-you/' );
 }
+
+/* Unset Additional Information tab */
+
+add_filter( 'woocommerce_product_tabs', 'remove_additional_information_tab', 98 );
+function remove_additional_information_tab( $tabs ) {
+    unset( $tabs['additional_information'] );
+    return $tabs;
+}
+

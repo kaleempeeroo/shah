@@ -2270,6 +2270,11 @@ ul.wishlist_table.mobile .product-add-to-cart .fa-shopping-cart:before {
   display: none !important;
 }
 
+/* prices-stock div */
+  #product-price {
+    gap: 50px !important;
+  }
+
 /*=========================================================
 	13 -> RESPONSIVE
 ===========================================================*/
@@ -3734,6 +3739,11 @@ dd p {
   .cart-list-wrapper:not(:has(.product-widget:nth-child(3))) {
     padding-right: 0;
   }
+
+  /* prices-stock div */
+  #product-price {
+    gap: 50px !important;
+  }
 }
 
 @media only screen and (max-width: 480px) {
@@ -4103,10 +4113,62 @@ dd p {
   .posted_in {
     display: block !important;
   }
-  /* social button */
-  .social-share-div a.buttonlink {
-    font-size: 8px !important;
-  }
+  /* product price flex */
+      #product-price {
+        gap: 30px !important;
+    }
+
+    /* product price */
+    .woocommerce div.product p.price ins, 
+    .woocommerce div.product span.price ins {
+        font-size: 18px !important;
+    }
+
+    /* old price */
+    .woocommerce div.product p.price del, 
+    .woocommerce div.product span.price del, 
+    #product-price del:first-child {
+      font-size: 12px !important;
+    }
+
+    /* Variable product Attributes name label */
+
+    .variations th.label {
+      display: block !important;
+    }
+
+    /* stock */
+    .custom-stock {
+      margin-top: 0 !important;
+      margin-bottom: 15px !important;
+      font-size: 10px !important;
+    }
+
+    /* Title, Subtitle */
+    .woocommerce div.product .product_title,
+    .product-subtitle {
+      font-size: 24px !important;
+    }
+
+    /* thumbnails */
+
+    #product-imgs {
+      margin-bottom: 30px !important;
+    }
+
+    .product-details .product-options label, .qty-label label {
+      margin-bottom: 10px !important;
+    }
+
+    /* social icons */
+    .product-details .product-links li+li {
+    margin-left: 2px !important;
+    }
+    /* social icons */
+    .social-share-div a.buttonlink {
+      font-size: 8px !important;
+    }
+
   /* Tabs title for page */
   .woocommerce-Tabs-panel h2 {
     font-size: 16px !important;
@@ -4273,10 +4335,54 @@ dd p {
   height: auto !important;
 }
 
-    /* product price */
+    /* product price flex */
       #product-price {
         gap: 10px !important;
     }
+
+    /* product price */
+    #product-price .price,
+    .woocommerce div.product p.price ins, 
+    .woocommerce div.product span.price ins {
+        font-size: 14px !important;
+    }
+    
+     .product-details .product-options label, .qty-label label {
+      margin-bottom: 10px !important;
+    }
+
+    /* stock */
+    .custom-stock {
+      margin-top: 0 !important;
+      margin-bottom: 10px !important;
+      font-size: 10px !important;
+    }
+
+    /* old price */
+    .woocommerce div.product p.price del, 
+    .woocommerce div.product span.price del, 
+    #product-price del:first-child {
+      font-size: 10px !important;
+    }
+
+    /* Variable product Attributes name label */
+
+    .variations th.label {
+      display: block !important;
+    }
+
+    /* Title, Subtitle */
+    .woocommerce div.product .product_title,
+    .product-subtitle {
+      font-size: 24px !important;
+    }
+
+    /* thumbnails */
+
+    #product-imgs {
+      margin-bottom: 30px !important;
+    }
+
     /* social icons */
     .product-details .product-links li+li {
     margin-left: 2px !important;
