@@ -1,6 +1,7 @@
 <?php
 /**
  * Custom template for displaying product content in a slider.
+ * This template is used for 3rd slider on index page.
  */
 
 if (!defined('ABSPATH')) {
@@ -47,23 +48,65 @@ $product_link = $product->get_permalink();
 		}
 		
 		$product_name = $product->get_name();
+
+		/* Checks if product is a variable type.
+		* If it is, then get all variations prices.
+		* Display the lowest old/new prices if on sale.
+		* Otherwise display only new price if not on sale.
+		NOT TESTED YET on variable products!!!
+		* */
 		
-		// 1. Check if the product is actually on sale
-		if ( $product->is_on_sale() ) {
+		if ( $product->is_type( 'variable' ) ) {
+
+			$min_price     = null;
+			$old_price_raw = 0;
+			$new_price_raw = 0;
+
+			/* Loop over all variations for a variable product */
+
+			foreach ( $product->get_children() as $child_id ) {
+				$variation = wc_get_product( $child_id );
+				if ( ! $variation || ! $variation->exists() ) {
+					continue;
+				}
+
+				/* get active = actual price */
+				/* on looping, it will not enter below if other variation prices are higher than already set in $min_active and $reg_for_min (old price) */
+				$active_price = floatval( $variation->get_price() );
+				if ( $active_price > 0 && ( is_null( $min_price ) || $active_price < $min_price ) ) {
+					/* set min_active for the actual variation price, ie, sale price */
+					$min_price     = $active_price;
+					/* set minimum old price */
+					$old_price_raw = floatval( $variation->get_regular_price() );
+					$new_price_raw = $active_price;
+				}
+			}
+	
+			/* if we have a valid actual price
+				display both prices for the lowest variation product.
+			*/
+			if ( $old_price_raw > $new_price_raw && $new_price_raw > 0 )
+			/* if on sale display old price */
+			{
+				$old_price = wc_price( $old_price_raw );
+				$new_price = wc_price( $new_price_raw );
+			} else {
+				$new_price = wc_price( $new_price_raw );
+				$old_price = '';
+			}
+		/* else if not a variable product but a single product */
+		} elseif ( $product->is_on_sale() ) {
+			$old_price_raw = floatval( $product->get_regular_price() );
+			$new_price_raw = floatval( $product->get_sale_price() );
 			
-			// 2. Fetch raw prices
-			$old_price_raw = $product->get_regular_price(); // Old Price
-			$new_price_raw = $product->get_sale_price();    // New Price
-
-			// 3. Format with currency symbols
-			$old_price = wc_price( $old_price_raw );
+			$old_price = ( $old_price_raw > 0 ) ? wc_price( $old_price_raw ) : '';
 			$new_price = wc_price( $new_price_raw );
-
-		} else {
-			// Not on sale, just display the regular price
+		} else {	
+			/* if not on sale set old price empty so that Rs 0.00 does not appear in slider */		
 			$new_price = wc_price( $product->get_regular_price() );
 			$old_price = '';
 		}
+
 
 	}	
 	?>
@@ -74,6 +117,6 @@ $product_link = $product->get_permalink();
 	<div class="product-body">
 		<p class="product-category"><?php echo $categories; ?></p>
 		<h3 class="product-name"><?php echo '<a href="' . esc_url( $product_link ) . '">' . esc_html( $product_name ) . '</a>'; ?></h3>
-		<h4 class="product-price"><?php echo $new_price; ?> <del class="product-old-price"><?php echo $old_price; ?></del></h4>
+		<h4 class="product-price"><?php echo $new_price; ?><?php if ( ! empty( $old_price ) ) : ?> <del class="product-old-price"><?php echo $old_price; ?></del><?php endif; ?></h4>
 	</div>
 </div>

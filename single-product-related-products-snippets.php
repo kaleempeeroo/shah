@@ -78,8 +78,8 @@ add_action ('woocommerce_before_shop_loop_item_title', 'close_template_loop_prod
 function close_template_loop_product_thumbnail () {
 ?>
 			<div class="product-label">
-					<span> LABEL </span>
-				</div> <!-- close div product label -->
+				<span> LABEL </span>
+			</div> <!-- close div product label -->
 			</div> <!-- close div product img -->
 			<div class="product-body">
 				<p class="product-category"> 
@@ -94,15 +94,68 @@ function close_template_loop_product_thumbnail () {
   						}
 					?>
 				</p>
+				<!-- THIS SECTION TEMPLATE IS USED BY THE 2 SLIDERS ON INDEX PAGE 
+					 AND ALSO RELATED PRODUCTS TEMPLATE. 
+				-->
 				<h3 class="product-name">
 					<?php the_title();     
 				?> </h3>
 				<h4 class="product-price">
 					<?php 
-						echo wc_price($product->get_price());
-						$old_price = $product->get_regular_price();
-						   
-						echo '<del class="product-old-price">' . wc_price($old_price) . '</del>';						   
+	
+						/* Checks if product is a variable type.
+						 * If it is, then get all variations prices.
+						 * Display the lowest old/new prices if on sale.
+						 * Otherwise display only new price if not on sale.
+						 * */
+	
+						if ( $product->is_type( 'variable' ) ) {
+							$min_active  = null;
+							$reg_for_min = 0;
+							
+							/* Loop over all variations for a variable product */
+							
+							foreach ( $product->get_children() as $child_id ) {
+								$variation = wc_get_product( $child_id );
+								if ( ! $variation || ! $variation->exists() ) {
+									continue;
+								}
+								
+								/* get active = actual price */
+								/* on looping, it will not enter below if other variation prices are higher than already set in $min_active and $reg_for_min (old price) */
+								
+								$active = floatval( $variation->get_price() );
+								if ( $active > 0 && ( is_null( $min_active ) || $active < $min_active ) ) {
+									/* set min_active for the actual variation price, ie, sale price */
+									$min_active  = $active;
+									/* set minimum old price */
+									$reg_for_min = floatval( $variation->get_regular_price() );
+								}
+							}
+							
+							/* if we have a valid actual price
+							 * display both prices for the lowest variation product.
+							*/
+							
+							if ( ! is_null( $min_active ) ) {
+								echo wc_price( $min_active );
+								/* if on sale display old price */
+								if ( $reg_for_min > $min_active ) {
+									echo ' <del class="product-old-price">' . wc_price( $reg_for_min ) . '</del>';
+								}
+							}
+						
+						/* else if not a variable product but a single product */
+						
+						} else {
+							$current_price = floatval( $product->get_price() );
+							$old_price     = floatval( $product->get_regular_price() );
+
+							echo wc_price( $current_price );
+							if ( $old_price > $current_price && $old_price > 0 ) {
+								echo ' <del class="product-old-price">' . wc_price( $old_price ) . '</del>';
+							}
+						}
 					?>
 				</h4>
 <?php

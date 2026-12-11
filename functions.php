@@ -705,3 +705,27 @@ add_filter( 'customize_value_custom_css', function( $value ) {
     $css_file = get_stylesheet_directory() . '/css/additional-css.css';
     return file_exists( $css_file ) ? file_get_contents( $css_file ) : $value;
 } );
+
+/* Testing which template is used by woocommerce plugin to display page */
+
+/*
+add_action( 'wp_head', function() {
+    if ( current_user_can( 'administrator' ) ) {
+        global $template;
+        echo '<div style="background:#000;color:#0f0;padding:8px;z-index:99999;position:relative;font-size:13px;">Active Template: ' . esc_html( $template ) . '</div>';
+    }
+});
+
+*/
+
+/* Testing get prices  */
+
+/*
+add_filter( 'woocommerce_get_price_html', function( $price_html, $product ) {
+    if ( ! is_admin() && ! is_product() ) {
+        return $price_html . ' <!-- PRICE_FILTER_ACTIVE -->';
+    }
+    return $price_html;
+}, 99999, 2 );
+*/
+
