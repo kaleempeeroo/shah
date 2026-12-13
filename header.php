@@ -206,6 +206,12 @@
 						<li class="<?php echo ( is_product() && has_term( 'printers', 'product_cat' ) || is_product_category( 'printers' )) ? 'active' : '' ?>">
 							<a href="<?php echo esc_url( home_url( '/product-category/printers/' ) ); ?>">Printers</a>
 						</li>
+						<li class="<?php echo ( is_product() && has_term( 'External HDD', 'product_cat' ) || is_product_category( 'external-hdd' )) ? 'active' : '' ?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/external-hdd/' ) ); ?>">External HDD</a>
+						</li>
+						<li class="<?php echo ( is_product() && has_term( 'CCTV HDD', 'product_cat' ) || is_product_category( 'cctv-hdd' )) ? 'active' : '' ?>">
+							<a href="<?php echo esc_url( home_url( '/product-category/cctv-hdd/' ) ); ?>">CCTV HDD</a>
+						</li>
 					</ul>
 					<!-- /NAV -->
 				</div>

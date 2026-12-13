@@ -72,12 +72,15 @@
 								<ul class="footer-links">
 									<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
 									<li><a href="#">Hot Deals</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/monitor/' ) ); ?>">Monitors</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/laptop/' ) ); ?>">Laptops</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/desktop/' ) ); ?>">Desktops</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/routersswitches/' ) ); ?>">Routers</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/processor/' ) ); ?>">Processors</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/projector/' ) ); ?>">Projectors</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/monitor/' ) ); ?>">Monitors</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/laptop/' ) ); ?>">Laptops</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/desktop/' ) ); ?>">Desktops</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/routersswitches/' ) ); ?>">Routers</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/processor/' ) ); ?>">Processors</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/projector/' ) ); ?>">Projectors</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/printers/' ) ); ?>">Printers</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/external-hdd/' ) ); ?>">External HDD</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/product-category/cctv-hdd/' ) ); ?>">CCTV HDD</a></li>
 								</ul>
 							</div>
 						</div>

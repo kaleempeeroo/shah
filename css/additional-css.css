@@ -2192,7 +2192,7 @@ a.product-category-url:hover, a.product-category-url:focus {
     color: #ffffff !important;
     transform: translateY(-1px);
 }
-
+ 
 
 .woocommerce table.shop_table_responsive tr td::before, .woocommerce-page table.shop_table_responsive tr td::before {
 	margin-right: 10px;
@@ -2209,7 +2209,7 @@ a.product-category-url:hover, a.product-category-url:focus {
 /* SKU and Category Single Product Meta */
 
 .product_meta {
-  margin-top: 20px;
+  margin-top: 20px; 
 }
  
 /* Variation product specs description */
@@ -2221,4 +2221,18 @@ a.product-category-url:hover, a.product-category-url:focus {
   color: #333333;
   text-transform: uppercase;
 	margin-left: 17px;
+}
+
+/* Add left and right spacing to the entire WooCommerce Checkout Block */
+.woocommerce-checkout .wp-block-woocommerce-checkout,
+.woocommerce-checkout .wc-block-checkout {
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+
+/* Checkout title */
+.woocommerce-checkout .entry-title {
+	margin-top: 30px;
+	text-align:center;
 }
