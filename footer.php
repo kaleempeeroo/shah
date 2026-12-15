@@ -110,6 +110,7 @@
 									<li><a href="#">View Cart</a></li>
 									<li><a href="#">Wishlist</a></li>
 									<li><a href="#">Track My Order</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/start-online-store-on-a-budget' ) ); ?>">Blogs</a></li>
 									<li><a href="#">Help</a></li>
 								</ul>
 							</div>

@@ -4,15 +4,9 @@
 
   while(have_posts()) {
     the_post(); ?>
-    
-    <?php the_content();     ?>
-
-asdsad		
-
-addslashesa<br>
-addslashesa<br>
-addslashesa<br>
-addslashesa<br>
+    <section id="blog-wrapper">    
+      <?php the_content();     ?>
+    </section>
 
   <?php }
 
